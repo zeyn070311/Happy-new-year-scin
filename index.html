@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year, Scin! 🎉</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 16px;
+  }
+
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 3s infinite ease-in-out;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+  }
+
+  #intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    transition: opacity 0.8s ease, visibility 0.8s;
+    text-align: center;
+    padding: 20px;
+  }
+  #intro.hidden { opacity: 0; visibility: hidden; }
+
+  #intro h1 {
+    font-size: clamp(1.6rem, 6vw, 3rem);
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #ffd700, #ff6b9d, #7afcff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    from { filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.4)); }
+    to   { filter: drop-shadow(0 0 18px rgba(255, 107, 157, 0.7)); }
+  }
+
+  #intro p { opacity: 0.8; margin-bottom: 28px; font-size: 1rem; }
+
+  #openBtn {
+    padding: 14px 34px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #ff6b9d, #ffd700);
+    color: #1a1a2e;
+    box-shadow: 0 0 24px rgba(255, 107, 157, 0.6);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  #openBtn:hover { transform: scale(1.06); box-shadow: 0 0 34px rgba(255, 215, 0, 0.9); }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    padding: clamp(24px, 5vw, 48px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease 0.3s, transform 1s ease 0.3s;
+  }
+  .card.show { opacity: 1; transform: translateY(0); }
+
+  .card h2 {
+    font-size: clamp(1.3rem, 4.5vw, 2rem);
+    margin-bottom: 6px;
+    background: linear-gradient(90deg, #ffd700, #ff6b9d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-bottom: 24px;
+  }
+
+  .message p {
+    font-size: clamp(0.95rem, 2.6vw, 1.05rem);
+    line-height: 1.85;
+    margin-bottom: 18px;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .message p.visible { opacity: 1; transform: translateY(0); }
+
+  .highlight {
+    background: linear-gradient(90deg, #ffd700, #ff6b9d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 700;
+  }
+
+  .footer {
+    margin-top: 28px;
+    text-align: right;
+    font-size: 0.95rem;
+    opacity: 0.85;
+  }
+
+  .confetti {
+    position: fixed;
+    top: -10px;
+    width: 10px;
+    height: 10px;
+    z-index: 999;
+    pointer-events: none;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(105vh) rotate(720deg); opacity: 0.2; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div id="intro">
+  <h1>✨ Happy New Year ✨</h1>
+  <p>Ada pesan spesial nih buat kamu...</p>
+  <button id="openBtn">Buka Pesan 🎁</button>
+</div>
+
+<div class="card" id="card">
+  <h2>Happy New Year, Scin! 🎆</h2>
+  <p class="subtitle">dari aku, orang yang palaing ganteng</p>
+
+  <div class="message" id="message">
+    <p>Halo scinnn happy new year ya! 🎉 Gila sih, nggak kerasa udah aja ganti tahun lagi. Rasanya kayak baru kemarin kita ngobrol hal hal random, ketawa ketawa nggak jelas, terus tiba tiba udah Desember aja. Tapi ya gimana, waktu emang jalan terus, nggak pernah nanya dulu kita siap atau nggak. Yang penting kita masih di sini, masih sehat, masih waras, dan masih bisa saling nyapa walau kadang cuma lewat chat singkat atau story yang dibales seadanya.</p>
+
+    <p>Anyway, tahun baru ini aku pengen ngucapin banyak banyak buat kamu. Semoga tahun ini jadi tahun yang lebih baik dari tahun tahun sebelumnya. Semoga apa pun yang kemarin bikin kamu capek, bikin kamu overthinking, bikin kamu ngerasa "ah gue mah gagal terus" itu bisa perlahan lahan memudar. Pelan pelan aja nggak apa apa, yang penting jangan berhenti. Kamu nggak harus jadi versi paling produktif, paling sukses, atau paling sempurna tahun ini. Cukup jadi versi kamu yang lebih tenang, lebih ikhlas, lebih sayang sama diri sendiri. Itu udah progress yang gede banget menurut aku.</p>
+
+    <p>Semoga tahun ini kamu dikelilingi orang orang yang beneran tulus, yang nggak bikin kamu ngerasa harus pura pura kuat terus. Semoga kamu dikasih banyak alasan buat ketawa, sekecil apa pun itu. Ketawa karena hal receh, ketawa karena hal bodoh yang cuma kita yang ngerti, ketawa karena hal hal yang nggak penting tapi bikin hati hangat. Dan semoga kalau ada hari hari yang berat, kamu nggak ngerasa sendirian. Ada aku, ada orang orang yang peduli sama kamu, walau kadang kita sibuk masing masing dan jarang ngobrol. Tapi percaya deh, kamu tetap ada di pikiran aku, kadang tiba tiba kepikiran "eh Scin gimana ya kabarnya?" gitu aja.</p>
+
+    <p>Aku juga pengen minta maaf kalau selama tahun kemarin ada salah kata, salah sikap, atau hal hal yang bikin kamu nggak nyaman. Kita manusia, kadang khilaf, kadang nggak peka, kadang ngomong tanpa mikir. Kalau ada yang bikin kamu kesel atau kecewa, ya maafin ya. Kita mulai tahun ini dengan hati yang lebih lega, tanpa bawa bawa rasa kesel yang nggak perlu.</p>
+
+    <p>Pokoknya, selamat tahun baru, Scin. Semoga tahun ini penuh hal hal baik yang datengnya nggak kamu duga duga. Semoga rezekinya lancar, kesehatannya dijaga, hatinya dijaga, dan semoga semua yang kamu usahain pelan pelan kelihatan hasilnya. Jangan terlalu keras sama diri sendiri ya. Kalau capek, istirahat. Kalau sedih, nangis. Kalau butuh temen ngobrol, chat aja, walau aku mungkin balesnya lama, tapi pasti aku bales. Kita jalanin tahun ini bareng bareng, pelan pelan, santai, tapi pasti. <span class="highlight">Happy new year sekali lagi Scin! 🎉</span></p>
+  </div>
+
+  <div class="footer">— dari aku, buat kamu 💛</div>
+</div>
+
+<script>
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2.5 + 1;
+    star.style.width = size + 'px';
+    star.style.height = size + 'px';
+    star.style.left = Math.random() * 100 + 'vw';
+    star.style.top = Math.random() * 100 + 'vh';
+    star.style.animationDelay = Math.random() * 3 + 's';
+    star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    starsContainer.appendChild(star);
+  }
+
+  const intro = document.getElementById('intro');
+  const card = document.getElementById('card');
+  const openBtn = document.getElementById('openBtn');
+  const paragraphs = document.querySelectorAll('#message p');
+
+  openBtn.addEventListener('click', () => {
+    intro.classList.add('hidden');
+    card.classList.add('show');
+    launchConfetti();
+
+    paragraphs.forEach((p, i) => {
+      setTimeout(() => p.classList.add('visible'), 600 + i * 450);
+    });
+  });
+
+  function launchConfetti() {
+    const colors = ['#ffd700', '#ff6b9d', '#7afcff', '#a78bfa', '#34d399', '#f97316'];
+    for (let i = 0; i < 120; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti';
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.width = (Math.random() * 8 + 5) + 'px';
+      piece.style.height = (Math.random() * 8 + 5) + 'px';
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      piece.style.animationDuration = (Math.random() * 2.5 + 2.5) + 's';
+      piece.style.animationDelay = Math.random() * 1.5 + 's';
+      document.body.appendChild(piece);
+
+      setTimeout(() => piece.remove(), 6000);
+    }
+  }
+</script>
+</body>
+</html>
